@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 26">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef0f3"/>
+      <stop offset=".45" stop-color="#a3a9b1"/>
+      <stop offset="1" stop-color="#5d626b"/>
+    </linearGradient>
+  </defs>
+  <!-- The thread runs back from the eye to the seam. -->
+  <path d="M38.5 10.4C28 7.6 17 16.6 0 15.2" fill="none" stroke="#961732" stroke-width="1.7" stroke-linecap="round"/>
+  <!-- The needle, tip at the right, dipping into the cloth. -->
+  <path d="M33.6 8.1C31.4 8.2 30.6 10.1 31.4 11.5C32 12.6 33.3 12.9 34.7 12.8L131 15.6L34.4 8.2Z" fill="url(#steel)"/>
+  <path d="M35.5 10.3C35 9.6 35.6 9.1 36.6 9.2L41.4 9.6C42.2 9.7 42.2 10.7 41.4 10.7L36.5 10.6C36 10.6 35.7 10.5 35.5 10.3Z" fill="#f4e6e9"/>
+  <path d="M44 9.3L126 14.9" stroke="#fff" stroke-opacity=".7" stroke-width=".6" stroke-linecap="round"/>
+</svg>

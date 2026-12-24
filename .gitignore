@@ -1,0 +1,11 @@
+# Built from src/ by `node build.mjs`; tools/pages.mjs publishes it to the gh-pages branch.
+/site/
+__pycache__/
+
+# These hold Rozelle's bank account number, and this repository is public: they stay on this computer only.
+/tools/stationery.py
+/design-asset/stationery/quote.docx
+/design-asset/stationery/quote.xlsx
+/design-asset/stationery/invoice.docx
+/design-asset/stationery/invoice.html
+/design-asset/stationery/invoice-blank.pdf
