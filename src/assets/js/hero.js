@@ -126,7 +126,7 @@ function design(letters, tall, bare) {
   spray.forEach((s, i) => { s[10] = T0 + (T1 - T0) * i / spray.length; });
   bloom.forEach((s, i) => { s[10] = T1 + (T2 - T1) * (i / bloom.length) ** 0.94; });
   queue.push(...spray, ...bloom);
-  return { stitches: [...all, ...queue], queue, knots: KNOTS, end: T2 + 0.3, box: bare ? [660, 20, 2270, 1340] : tall ? [400, -410, 2520, 1160] : [285, -640, 2635, 110] };
+  return { stitches: [...all, ...queue], lead: all.length, queue, knots: KNOTS, end: T2 + 0.3, box: bare ? [660, 20, 2270, 1340] : tall ? [400, -410, 2520, 1160] : [285, -640, 2635, 110] };
 }
 
 /* ---------- Shaders ---------- */
@@ -280,7 +280,7 @@ async function start() {
     gl.bindVertexArray(null);
   };
   const build = () => {
-    seed = 7; D = design(letters, tall, bare);
+    seed = 7; D = design(letters, tall, bare); times = Float32Array.from(D.stitches, (s) => s[10]);
     canvas.setAttribute('aria-label', bare ? 'A red rose sewn in thread on dark fabric' : tall ? 'A red rose sewn above the name Rozelle in white thread, on dark fabric' : 'The name Rozelle sewn in white thread on dark fabric, with a red rose for the letter O');
     gl.bindVertexArray(threadA);
     gl.bindBuffer(gl.ARRAY_BUFFER, tubeB); attr(0, 2, 8, 0);
@@ -289,7 +289,11 @@ async function start() {
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, faceB);
     gl.bindVertexArray(null); weave(); mapped = -1;
   };
-  let mapped = -1, quality = 1;
+  let mapped = -1, quality = 1, times = new Float32Array(0);
+  // The letters, then the spray and the rose: each run is in the order it is sewn, so a search finds where the needle is.
+  const after = (a, b, v) => { while (a < b) { const m = (a + b) >> 1; if (times[m] <= v) a = m + 1; else b = m; } return a; };
+  // Point the stitch attributes at stitch i, to draw a run of stitches from the middle of the buffer.
+  const from = (i) => { gl.bindBuffer(gl.ARRAY_BUFFER, stitchB); attr(1, 4, 44, i * 44, 1); attr(2, 3, 44, 16 + i * 44, 1); attr(3, 4, 44, 28 + i * 44, 1); };
   const size = () => {
     const b = root.getBoundingClientRect(); if (!b.width || !b.height) return;
     // The cloth and thread are soft, so a sharper canvas than this costs a lot and shows nothing more.
@@ -355,17 +359,23 @@ async function start() {
     const light = [mix(x0, x1, tall ? 0.4 : 0.33) + px * w * 0.3 + sin(time * 0.35) * w * 0.05, y1 - h * (tall ? 0.4 : 0.1) - py * h * 0.35, tall ? 900 : 560];
 
     gl.activeTexture(gl.TEXTURE0);
-    if (mapped < D.end + 0.3 && (clock - mapped > 0.1 || clock >= D.end || mapped < 0)) {
-      // A height map of what has been sewn so far, blurred by its own mip levels, gives the soft shadows.
-      gl.bindFramebuffer(gl.FRAMEBUFFER, target); gl.viewport(0, 0, MW, MH); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    if (mapped < D.end + 0.3) {
+      // A height map of what has been sewn so far, blurred by its own mip levels, gives the soft shadows. It only ever
+      // grows (MAX blending), so each frame adds just the stitches still growing since the last: the shadows follow the
+      // needle smoothly, at a small, even cost, instead of every stitch being redrawn in a burst ten times a second.
+      gl.bindFramebuffer(gl.FRAMEBUFFER, target); gl.viewport(0, 0, MW, MH);
+      if (mapped < 0) { gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
       gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE);
       gl.bindTexture(gl.TEXTURE_2D, null); uniforms(thread, view, eye, light); gl.uniform1i(thread.u.uMap, 1); gl.uniform1f(thread.u.uClock, clock);
-      gl.bindVertexArray(threadA); gl.drawElementsInstanced(gl.TRIANGLES, faces.length, gl.UNSIGNED_SHORT, 0, D.stitches.length);
-      gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, map); gl.generateMipmap(gl.TEXTURE_2D); mapped = clock;
+      gl.bindVertexArray(threadA);
+      for (const [a, b] of [[0, D.lead], [D.lead, times.length]]) { const i = after(a, b, mapped - 0.31), j = after(a, b, clock); if (j > i) { from(i); gl.drawElementsInstanced(gl.TRIANGLES, faces.length, gl.UNSIGNED_SHORT, 0, j - i); } }
+      from(0); gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, map); gl.generateMipmap(gl.TEXTURE_2D); mapped = clock;
     }
     gl.bindTexture(gl.TEXTURE_2D, map); gl.viewport(0, 0, W, H); gl.enable(gl.DEPTH_TEST); gl.clearColor(0.06, 0.012, 0.025, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     uniforms(cloth, view, eye, light); gl.uniform1f(cloth.u.uFine, clamp(H * band / (2 * far * half) * 3.4 / 2.2 - 0.35, 0, 1)); gl.bindVertexArray(clothA); gl.drawElements(gl.TRIANGLES, clothN, gl.UNSIGNED_SHORT, 0);
-    uniforms(thread, view, eye, light); gl.uniform1i(thread.u.uMap, 0); gl.uniform1f(thread.u.uClock, clock); gl.bindVertexArray(threadA); gl.drawElementsInstanced(gl.TRIANGLES, faces.length, gl.UNSIGNED_SHORT, 0, D.stitches.length);
+    // Stitches the needle has not reached yet are not drawn at all (once the letters are done, nothing before them waits).
+    const sewn = !D.lead || clock > times[D.lead - 1] ? after(D.lead, times.length, clock) : times.length;
+    uniforms(thread, view, eye, light); gl.uniform1i(thread.u.uMap, 0); gl.uniform1f(thread.u.uClock, clock); gl.bindVertexArray(threadA); gl.drawElementsInstanced(gl.TRIANGLES, faces.length, gl.UNSIGNED_SHORT, 0, sewn);
     if (still) return;
 
     /* Where the needle is */
