@@ -4,6 +4,9 @@ import { toast } from './toast.js';
 import './motion.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+// Safari on an iPhone shows a pressed (:active) state only on pages that listen for touches. This listener does
+// nothing else, and being passive it never holds up scrolling.
+document.addEventListener('touchstart', () => {}, { passive: true });
 count();
 const phone = matchMedia('(max-width: 48rem)');
 // Where the header slides away while reading down: phones, and any short screen such as a phone on its side.

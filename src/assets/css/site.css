@@ -68,7 +68,7 @@ button { cursor: pointer; }
 
 /* Buttons: plain until you reach for them, then a line of stitching runs round the edge. */
 @property --sewn { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
-.btn { --dash: rgb(255 255 255 / .85); position: relative; display: inline-flex; white-space: nowrap; align-items: center; justify-content: center; gap: .6rem; min-height: 3.5rem; padding: .75rem 1.9rem; border: 0; border-radius: 3px; background: var(--wine); color: #fff; font-weight: 500; line-height: 1.2; text-decoration: none; transition: background-color .2s, scale .2s; }
+.btn { --dash: rgb(255 255 255 / .85); position: relative; display: inline-flex; white-space: nowrap; align-items: center; justify-content: center; gap: .6rem; min-height: 3.5rem; padding: .75rem 1.9rem; border: 0; border-radius: 3px; background: var(--wine); color: #fff; font-weight: 500; line-height: 1.2; text-decoration: none; transition: background-color .2s, scale var(--release); }
 .btn::after { content: ''; position: absolute; inset: 5px; border: 1.5px dashed var(--dash); border-radius: 2px; pointer-events: none; --sewn: 0%; mask: conic-gradient(from -70deg, #000 var(--sewn), transparent 0); transition: --sewn .55s cubic-bezier(.4, 0, .2, 1); }
 @media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--wine-deep); } }
 .btn:focus-visible::after { --sewn: 100%; }
@@ -216,7 +216,7 @@ button { cursor: pointer; }
 @media (hover: hover) and (pointer: fine) { .hero .more:hover { color: #fff; } }
 .hero :focus-visible { outline-color: #fff; }
 /* Pause, play, sew it again: a small media control at the foot of the picture (WCAG 2.2.2). */
-.stage .replay { position: absolute; z-index: 3; right: max(var(--gutter), (100% - 92rem) / 2 + var(--gutter)); bottom: clamp(.75rem, 2.5svh, 1.75rem); display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding: 0 1.05rem 0 .9rem; border: 0; border-radius: 99px; background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); color: rgb(255 255 255 / .84); font-size: .9375rem; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background-color .2s, color .2s, scale .15s; }
+.stage .replay { position: absolute; z-index: 3; right: max(var(--gutter), (100% - 92rem) / 2 + var(--gutter)); bottom: clamp(.75rem, 2.5svh, 1.75rem); display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding: 0 1.05rem 0 .9rem; border: 0; border-radius: 99px; background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); color: rgb(255 255 255 / .84); font-size: .9375rem; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background-color .2s, color .2s, scale var(--release); }
 .replay .i { width: 1rem; height: 1rem; }
 .replay .i-play, .replay .i-again, .replay[data-state="play"] .i-pause, .replay[data-state="again"] .i-pause { display: none; }
 .replay[data-state="play"] .i-play, .replay[data-state="again"] .i-again { display: block; }
@@ -452,7 +452,7 @@ details p { padding-bottom: 1.4rem; margin-top: 0; }
 .items li { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1.5rem; align-items: center; padding-block: 1.1rem; border-bottom: 1px solid var(--rule); }
 .items p { color: var(--soft); font-size: 1.0625rem; line-height: 1.45; }
 /* Add to quote: a pill with a plus that fills with wine and shows a tick once the item is on the list. */
-.add { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 2.75rem; padding: 0 1.15rem 0 .9rem; border: 1px solid rgb(150 23 50 / .32); border-radius: 999px; background: #fff; color: var(--wine); font-weight: 500; white-space: nowrap; transition: background-color .2s, border-color .2s, color .2s, scale .12s; }
+.add { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 2.75rem; padding: 0 1.15rem 0 .9rem; border: 1px solid rgb(150 23 50 / .32); border-radius: 999px; background: #fff; color: var(--wine); font-weight: 500; white-space: nowrap; transition: background-color .2s, border-color .2s, color .2s, scale var(--release); }
 .add .i { width: 1.15rem; height: 1.15rem; stroke-width: 2.1; }
 .add .add-tick, .add[aria-pressed=true] .add-plus { display: none; }
 .add[aria-pressed=true] .add-tick { display: block; }
@@ -506,7 +506,7 @@ details p { padding-bottom: 1.4rem; margin-top: 0; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem; }
 .card { position: relative; display: block; cursor: pointer; }
 .card input, .chip-in input { position: absolute; opacity: 0; pointer-events: none; }
-.card span { display: grid; align-content: start; gap: .35rem; height: 100%; padding: 1.1rem 1.2rem 1.15rem 3rem; border: 1px solid #d7ccc5; border-radius: 4px; background: #fff; transition: border-color .2s, background-color .2s, box-shadow .2s; }
+.card span { display: grid; align-content: start; gap: .35rem; height: 100%; padding: 1.1rem 1.2rem 1.15rem 3rem; border: 1px solid #d7ccc5; border-radius: 4px; background: #fff; transition: border-color .2s, background-color .2s, box-shadow .2s, scale var(--release); }
 .card span::before { content: ''; position: absolute; left: 1.15rem; top: 1.3rem; width: 1rem; height: 1rem; border: 1.5px solid #b09d91; border-radius: 50%; background: #fff; transition: border-color .2s, box-shadow .2s; }
 .card b { font-weight: 500; font-size: 1.0625rem; }
 .card small { color: var(--soft); font-size: .95rem; line-height: 1.45; }
@@ -871,7 +871,7 @@ details p { padding-bottom: 1.4rem; margin-top: 0; }
     background: linear-gradient(160deg, rgb(58 14 26 / .94), rgb(22 6 11 / .96)); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2);
     border: 1px solid rgb(214 195 162 / .16); border-radius: 1.5rem; box-shadow: 0 1rem 2.25rem -.9rem rgb(22 6 11 / .7); }
   .dock::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / .1); background: radial-gradient(60% 120% at 50% 0%, rgb(176 30 64 / .25), transparent 70%); }
-  .dock :is(a, button) { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; height: 100%; border-radius: .875rem; color: rgb(246 239 234 / .78); font-size: .6875rem; font-weight: 500; letter-spacing: .01em; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background-color .2s, color .2s, scale .15s; }
+  .dock :is(a, button) { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; height: 100%; border-radius: .875rem; color: rgb(246 239 234 / .78); font-size: .6875rem; font-weight: 500; letter-spacing: .01em; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background-color .2s, color .2s, scale var(--release); }
   .dock :is(a, button):active { scale: .94; }
   .dock :is(a, button)[aria-current] { color: #fff; }
   .dock :is(a, button)[aria-current]::after { content: ''; position: absolute; bottom: .3rem; width: .3rem; height: .3rem; border-radius: 50%; background: var(--gold); box-shadow: 0 0 .5rem rgb(176 138 82 / .8); }
@@ -1591,7 +1591,7 @@ body.app { height: 100dvh; overflow: hidden; overscroll-behavior: none; backgrou
 .spot[aria-pressed=true] { background: var(--oxblood); border-color: var(--oxblood); color: #fff; }
 .spot:active { scale: .96; }
 .size-row { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem; align-items: center; gap: .6rem; }
-.step { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--rule); border-radius: 50%; background: #fff; color: var(--oxblood); transition: background-color .15s, scale .12s; }
+.step { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--rule); border-radius: 50%; background: #fff; color: var(--oxblood); transition: background-color .15s, scale var(--release); }
 .step svg { width: 1.1rem; height: 1.1rem; stroke-width: 2; }
 .step:active { scale: .92; background: var(--pale); }
 .try-pane legend output { font: 400 1rem var(--body); color: var(--soft); margin-left: .4rem; font-variant-numeric: tabular-nums; }
@@ -1727,7 +1727,7 @@ button, .btn, .chip, .spot, .tabs, .rail, .gcard, .dock a, .dock button, .menu-b
 /* Pressed states for touch, where there is no hover. */
 .chip:active, .spot:active, .gcard:active .gpic, .tpl:active, .tcard:active, .idea:active, .pal:active { scale: .97; }
 /* Cards sink a little under the finger, rows dim, small controls press in. */
-:is(.pics a, .maker-list a, .seen-list a, .tile, .launch-list a, label.card) { transition: scale .14s cubic-bezier(.2, .8, .2, 1); }
+:is(.pics a, .maker-list a, .seen-list a, .tile, .launch-list a, label.card) { transition: scale var(--release); }
 :is(.pics a, .maker-list a, .seen-list a, .tile):active, label.card:active span { scale: .985; }
 :is(.posts a, .index-list a, .links a, .link-list a, .crumbs a, .foot a, summary):active { opacity: .62; }
 :is(.chip-in, .x, .adder-btn, .text-btn, .swatches label):active { scale: .95; }
@@ -1863,7 +1863,7 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: ro
 .launch { position: relative; z-index: 2; grid-column: 1 / -1; margin-top: clamp(.5rem, 2vw, 1.5rem); color: var(--oxblood); }
 .launch-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
 .launch-list a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; height: 100%; padding: 1.1rem 1.1rem 1.1rem 1rem; border-radius: 1rem; background: #fff; color: var(--oxblood); text-decoration: none;
-  box-shadow: 0 0 0 1px rgb(50 10 21 / .07), 0 1.25rem 2.5rem -1.5rem rgb(50 10 21 / .35); transition: translate .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; }
+  box-shadow: 0 0 0 1px rgb(50 10 21 / .07), 0 1.25rem 2.5rem -1.5rem rgb(50 10 21 / .35); transition: translate .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s, scale var(--release); }
 @media (hover: hover) and (pointer: fine) { .launch-list a:hover { translate: 0 -2px; box-shadow: 0 0 0 1px rgb(150 23 50 / .2), 0 1.5rem 2.75rem -1.5rem rgb(50 10 21 / .45); } }
 .launch-list a:active { scale: .98; }
 .l-ic { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: .85rem; background: var(--blush); color: var(--wine); }
@@ -2138,7 +2138,7 @@ main > .top.qtop .lead { max-width: 36rem; margin-top: 1rem; }
 .jump { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; padding-top: 1.5rem; }
 .jump p { margin: 0; font-size: .9375rem; color: var(--soft); }
 .jump ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
-.jump a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .45rem 1.05rem; border-radius: 2rem; background: #fff; box-shadow: inset 0 0 0 1px #ddd0c8; color: var(--ink); font-size: .9375rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: box-shadow .2s, color .2s; }
+.jump a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .45rem 1.05rem; border-radius: 2rem; background: #fff; box-shadow: inset 0 0 0 1px #ddd0c8; color: var(--ink); font-size: .9375rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: box-shadow .2s, color .2s, scale var(--release); }
 @media (hover: hover) and (pointer: fine) { .jump a:hover { box-shadow: inset 0 0 0 1px var(--wine); color: var(--wine); } }
 .jump a:active { scale: .97; }
 @media (max-width: 48rem) {
@@ -2225,7 +2225,7 @@ main > .top.qtop .lead { max-width: 36rem; margin-top: 1rem; }
 .cats .wrap { gap: .25rem; align-items: center; }
 .cat-find { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; margin-right: .35rem; padding: 0; border: 1px solid #d7ccc5; border-radius: 50%; background: #fff; color: var(--wine); cursor: pointer; }
 .cat-find .i { width: 1.15rem; height: 1.15rem; }
-.cat { display: inline-flex; flex: none; align-items: center; min-height: 2.75rem; padding: 0 .95rem; border-radius: 2rem; color: var(--soft); font-size: .9375rem; text-decoration: none; white-space: nowrap; transition: background-color .25s, color .25s; }
+.cat { display: inline-flex; flex: none; align-items: center; min-height: 2.75rem; padding: 0 .95rem; border-radius: 2rem; color: var(--soft); font-size: .9375rem; text-decoration: none; white-space: nowrap; transition: background-color .25s, scale var(--release), color .25s; }
 .cat[aria-current] { background: var(--wine); color: #fff; }
 @media (hover: hover) and (pointer: fine) { .cat:not([aria-current]):hover { background: var(--blush); color: var(--wine); } .cat-find:hover { border-color: var(--wine); } }
 .cat:active, .cat-find:active { scale: .96; }
@@ -2357,3 +2357,46 @@ ul.post-rows > li > a { display: grid; grid-template-columns: 9rem minmax(0, 1fr
   body:has(.head.away) .filters { top: 0; }
   body:has(.head.away) .price-head { top: 2rem; }
 }
+
+/* ---------- Press physics ----------
+   Everything you can tap answers the moment a finger lands: it sinks in within a tenth of a second on a quick ease-out,
+   and on release springs back a little slower, so a tap feels like pressing something rather than a flicker. Each
+   control keeps its own depth of press (its :active rule); this block only sets how the press moves. site.js listens
+   for touches, without which Safari on an iPhone shows no :active state at all. */
+:root { --press-in: cubic-bezier(.23, 1, .32, 1); --spring: cubic-bezier(.32, .72, 0, 1); --release: .45s var(--spring); }
+/* Controls that had no movement of their own: their press and their colour changes now ease. */
+.cat-find, .chat-call, .chat-quote, .chat-x, .chip, .chip-in, .d-q, .d-close, .d-list a, .text-btn, .swatches label, .menu-btn, button.x, .adder-btn, .hero-rating, .fr-x {
+  transition: scale var(--release), background-color .2s, color .2s, border-color .2s, box-shadow .2s, opacity .2s, filter .2s; }
+.menu-btn:active { scale: .94; }
+.d-close:active, .fr-x:active { scale: .9; }
+/* The way in: fast, whatever the control's own timing. */
+:is(.btn, .add, .step, .stage .replay, .cat, .cat-find, .jump a, .launch-list a, label.card, .pics a, .maker-list a, .seen-list a, .tile, .chat-call, .chat-quote, .chat-x, .chip, .chip-in, .d-q, .d-close, .d-list a, .text-btn, .swatches label, .menu-btn, button.x, .adder-btn, .hero-rating, .fr-x, .dock a, .dock button):active,
+label.card:active span { transition-duration: .1s; transition-timing-function: var(--press-in); }
+
+/* ---------- Menus and answers open with a spring ----------
+   The header's submenus settle down from their button, a touch larger than they start, and their rows follow one
+   after another; they leave quicker than they came. An FAQ answer rises into place as its row slides open. */
+@media (prefers-reduced-motion: no-preference) {
+  .sub { transform-origin: 2rem 0; scale: .97; transition: opacity .14s ease-in, translate .14s ease-in, scale .14s ease-in, visibility 0s .14s; }
+  .has-sub.open .sub { scale: 1; transition: opacity .18s ease-out, translate .45s var(--spring), scale .45s var(--spring), visibility 0s; }
+  .has-sub.open .sub li { animation: sub-row .4s var(--spring) both; }
+  .has-sub.open .sub li:nth-child(2) { animation-delay: .025s; } .has-sub.open .sub li:nth-child(3) { animation-delay: .05s; }
+  .has-sub.open .sub li:nth-child(4) { animation-delay: .075s; } .has-sub.open .sub li:nth-child(5) { animation-delay: .1s; }
+  .has-sub.open .sub li:nth-child(6) { animation-delay: .125s; } .has-sub.open .sub li:nth-child(n+7) { animation-delay: .15s; }
+  .text.faqs details p { transition: opacity .3s ease-out .05s, translate .5s var(--spring); }
+  .text.faqs details:not([open]) p { opacity: 0; translate: 0 -.4rem; }
+  @starting-style { .text.faqs details[open] p { opacity: 0; translate: 0 -.4rem; } }
+}
+@keyframes sub-row { from { opacity: 0; translate: 0 -.3rem; } }
+
+/* ---------- From page to page on a wider screen ----------
+   The header holds still while the page beneath it changes: the old page fades out quickly and the new one rises a
+   little into place, the way a magazine turns to the next spread. The studio keeps its own slide (above). */
+@media (min-width: 48.01rem) and (prefers-reduced-motion: no-preference) {
+  .head { view-transition-name: head; }
+  ::view-transition-group(head) { animation-duration: .3s; }
+  html:not(:active-view-transition-type(push, pop))::view-transition-old(root) { animation: .14s ease-in both vt-out; }
+  html:not(:active-view-transition-type(push, pop))::view-transition-new(root) { animation: .42s cubic-bezier(.23, 1, .32, 1) .05s both vt-rise; }
+}
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-rise { from { opacity: 0; translate: 0 .75rem; } }
