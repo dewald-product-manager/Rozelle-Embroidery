@@ -2276,16 +2276,16 @@ ul.post-rows > li > a { display: grid; grid-template-columns: 9rem minmax(0, 1fr
 }
 
 /* ---------- Home hero on an upright phone ----------
-   The first screen is one piece of dark cloth, edge to edge. The rose and the name are sewn large in its upper part
-   (hero.js frames them in .hero-art); the words sit low on the same cloth, never over the thread, and the tab bar floats
+   The first screen is one piece of dark cloth, edge to edge. The rose is sewn large on its own in its upper part
+   (hero.js frames it in .hero-art); the words sit low on the same cloth, never over the thread, and the tab bar floats
    at its foot, so the hero ends where the screen does and the bar reads as part of it. */
 @media (max-width: 48rem) and (max-aspect-ratio: 105 / 100) {
   .hero { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100svh; min-height: 36rem; max-height: 60rem;
     background: radial-gradient(90% 55% at 50% 28%, #4a1121, transparent 70%) var(--night); }
   .stage { position: relative; inset: auto; grid-area: 1 / 1 / -1 / -1; order: 0; height: auto; contain-intrinsic-size: auto 100vw auto 100svh; -webkit-mask-image: none; mask-image: none; }
-  /* The box the rose and name are sewn into: under the bar, the full width less the margins, down to the words. */
-  .hero-art { --art: auto; position: relative; inset: auto; z-index: 1; grid-area: 1 / 1; width: auto; height: auto; min-height: 9rem;
-    margin: calc(var(--head) + env(safe-area-inset-top)) calc(var(--gutter) - .25rem) .5rem; }
+  /* The box the rose is sewn into: from just under the top of the screen, the full width, down to the words. */
+  .hero-art { --art: rose; position: relative; inset: auto; z-index: 1; grid-area: 1 / 1; width: auto; height: auto; min-height: 9rem;
+    margin: calc(var(--head) * .8 + env(safe-area-inset-top)) .25rem 0; }
   /* The cloth darkens under the words, so they read cleanly while the weave still shows through. */
   .hero::after { display: block; inset: auto 0 0; z-index: 0; width: auto; height: 62%; background: linear-gradient(rgb(14 4 7 / 0), rgb(14 4 7 / .5) 38%, rgb(14 4 7 / .78)); }
   /* A running stitch along the hem, seen as the page scrolls on past the tab bar. */
@@ -2303,9 +2303,8 @@ ul.post-rows > li > a { display: grid; grid-template-columns: 9rem minmax(0, 1fr
   .hero-note { display: none; }
   /* Tall phones have room for the promise under the buttons. */
   @media (min-height: 50rem) { .hero-note { display: block; margin-top: 0; font-size: .875rem; color: rgb(246 239 234 / .62); } }
-  /* The sewn name is this page's title, so the bar keeps its logo back until the name has scrolled away, like an
-     app's large title. The empty bar lets taps through to the picture's control below it. */
-  .head.over:has(~ main .hero) .logo { opacity: 0; scale: .94; pointer-events: none; }
+  /* Over the cloth the bar is clear glass, so the rose reads as part of the first screen. The empty bar lets taps
+     through to the picture's control below it. */
   .head.over:has(~ main .hero) .wrap { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; }
   .head.over:has(~ main .hero) .wrap > * { pointer-events: auto; }
   /* The control sits opposite the share button, the same size and on the same line, where an app keeps its back button.
