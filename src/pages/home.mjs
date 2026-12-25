@@ -155,7 +155,7 @@ ${seam('rose')}
   path: '/logo-preview/', title: 'Logo Embroidery Preview: See Your Logo in Thread | Rozelle',
   desc: 'Choose your logo, a fabric colour and a width to see how it could look embroidered, with a rough stitch count. Free, and your file stays on your device.',
   scripts: ['preview'], trail: [['Logo preview', '/logo-preview/']],
-  body: `<div style="height:1.5rem"></div>${tool('h1')}
+  body: `${tool('h1')}
 <section class="wrap text"><h2>What to look for</h2><div>
 <ul><li>How high is the smallest lettering? Around 5 mm is a practical minimum for capitals. If yours is smaller, make the logo wider or leave that line out.</li><li>Do thin lines hold together? Very fine lines need to be thickened when we digitise.</li><li>Does the logo stand out from the fabric? A dark logo on navy often needs a lighter thread.</li><li>Are there fades or shadows? Thread is solid colour, so these are simplified.</li></ul>
 <p>Read <a href="/journal/prepare-logo-for-embroidery/">how to prepare a logo for embroidery</a> for the details.</p></div></section>`,

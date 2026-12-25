@@ -305,7 +305,7 @@ input[type=range] { width: 100%; height: 2.75rem; margin: 0; accent-color: var(-
 .readout dt { color: var(--soft); }
 .readout dd { font-variant-numeric: tabular-nums; }
 .picked { font-weight: 400; margin-left: .5rem; }
-.controls h3.title { font: 500 1em/1.5 var(--body); letter-spacing: 0; margin: 0; }
+.controls :is(h2, h3).title { font: 500 1em/1.5 var(--body); letter-spacing: 0; margin: 0; }
 .threads { list-style: none; padding: 0; margin: 0; }
 .threads li { display: flex; align-items: center; gap: 1.25rem; border-bottom: 1px solid rgb(50 10 21 / .16); }
 .threads button:first-child { display: flex; align-items: center; gap: .75rem; flex: 1; min-width: 0; min-height: 2.75rem; padding: .25rem 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
@@ -2400,3 +2400,51 @@ label.card:active span { transition-duration: .1s; transition-timing-function: v
 }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-rise { from { opacity: 0; translate: 0 .75rem; } }
+
+/* ---------- Hems: where a dark band meets the light cloth ----------
+   The light bands are sewn on with a seam of their own (--seam-line). Each dark band is finished the way cloth is: a
+   running stitch in pale gold thread just inside its edge, the width of the content. With both, every band reads as a
+   panel of one made thing instead of a box stacked on the next. The closing band fades into the footer below it, so
+   the two dark panels meet without a cut, and the footer's hem marks where one ends. */
+:root { --hem-line: repeating-linear-gradient(90deg, rgb(214 195 162 / .42) 0 7px, transparent 7px 12px); --hem-x: max(var(--gutter), (100% - 92rem) / 2 + var(--gutter)); --hem-in: 1.1rem; }
+.hero::before, .scene::before, .scene::after, .hoop::before, .hoop::after, .foot::after {
+  content: ''; position: absolute; left: var(--hem-x); right: var(--hem-x); height: 1.5px; pointer-events: none; background: var(--hem-line); }
+/* The home hero: low on its edge, clear of the replay button in the corner. (Phones set their own, above the tab bar.) */
+.hero::before { z-index: 1; bottom: .5rem; }
+/* The stitching scene and the bird on cloth: a hem at the top and at the foot. The scene also keeps the light behind the
+   finished crest inside its own band; without motion that light is always on and spilled into the section above. */
+.scene, .hoop { position: relative; }
+.scene { overflow: clip; }
+.scene::before, .hoop::before { z-index: 4; top: var(--hem-in); }
+.scene::after, .hoop::after { z-index: 4; bottom: var(--hem-in); }
+/* The closing band: a hem at the top, and its last few rem fade to the footer's own colour. */
+.close::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--hem-line) 50% var(--hem-in) / calc(100% - 2 * var(--hem-x)) 1.5px no-repeat, linear-gradient(transparent calc(100% - 10rem), #170609); }
+.foot::after { z-index: -1; top: 0; left: 0; right: 0; height: 9rem;
+  background: var(--hem-line) 50% var(--hem-in) / calc(100% - 2 * var(--hem-x)) 1.5px no-repeat, linear-gradient(#170609 var(--hem-in), rgb(23 6 9 / 0)); }
+/* The footer's light starts a little inside it: its top edge is the same dark the closing band fades to (above), and
+   its glow rises in below the hem. */
+.foot { background: radial-gradient(70rem 30rem at 50% 24%, rgb(150 23 50 / .13), transparent 70%), linear-gradient(#170609, #0e0306); }
+.foot { --amb: radial-gradient(30% 50% at 80% 30%, rgb(178 32 66 / .17), transparent 72%), radial-gradient(26% 46% at 10% 100%, rgb(176 138 82 / .08), transparent 74%); }
+/* The fine print sits apart from the links, on a rule of its own. */
+.foot .legal { padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / .09); }
+/* The design studio's dark hero: its seam is sewn in gold thread, as on the other dark bands, not wine on wine. */
+main > .top.studio-hero::after { background: repeating-linear-gradient(90deg, rgb(214 195 162 / .9) 0 13px, transparent 13px 21px); opacity: .5; }
+/* The home page's try-on band is a woven band like the others, sewn on top and bottom. */
+section.pale { background: var(--weave); background-blend-mode: normal, normal, normal, normal, multiply; }
+/* Without motion, the bird's words sit together at the foot of the picture instead of the heading floating over the bird. */
+.hoop-pin { align-content: end; }
+
+/* ---------- Browser surfaces in the house colours ---------- */
+:root { accent-color: var(--wine); caret-color: var(--wine); scrollbar-color: #c7b6ac transparent; }
+::selection { background: rgb(150 23 50 / .16); }
+:is(.hero, .scene, .hoop, .twill, .foot, .studio-hero) ::selection { background: rgb(214 195 162 / .32); color: #fff; }
+
+/* ---------- A guide's Read next ----------
+   It follows the article's own column and starts after a seam, so the reading line runs straight on into it. */
+.next-reads { max-width: calc(48rem + 2 * var(--gutter)); padding-bottom: var(--section); }
+.next-reads::before { content: ''; display: block; height: 1.5px; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); background: var(--seam-line); }
+
+/* ---------- Breadcrumbs above a woven band ----------
+   Where the trail sits straight on a woven band (the logo preview), it keeps a little room above that band's seam. */
+main > .crumbs:has(+ section.pale) { padding-bottom: .75rem; }

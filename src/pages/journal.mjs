@@ -269,5 +269,5 @@ export default [{
   schema: [...(p.faqs ? [faqSchema(p.faqs)] : []), { '@type': 'Article', headline: p.h1, description: p.desc, datePublished: DATE, dateModified: DATE, inLanguage: 'en-ZA', mainEntityOfPage: SITE + p.path, image: `${SITE}/assets/img/${p.img}-1600.webp`, author: { '@type': 'Organization', name: NAME, url: `${SITE}/` }, publisher: { '@id': `${SITE}/#business` } }],
   body: `<article><header class="wrap"><div class="article-head"><h1>${p.h1}</h1><p class="lead">${p.lead}</p><time datetime="${DATE}">${SHOWN}</time></div><div class="pic">${pic(p.img, p.alt, { lcp: true })}</div></header>
 <div class="wrap"><div class="prose">${p.body}</div></div>${p.faqs ? faq(p.faqs) : ''}</article>
-<aside class="wrap" style="padding-bottom:var(--section)" aria-label="More guides"><h2>Read next</h2><ul class="posts post-rows">${next(p, i).map(card).join('')}</ul></aside>`,
+<aside class="wrap next-reads" aria-label="More guides"><h2>Read next</h2><ul class="posts post-rows">${next(p, i).map(card).join('')}</ul></aside>`,
 }))];
